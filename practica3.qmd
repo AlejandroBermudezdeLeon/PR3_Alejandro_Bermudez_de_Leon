@@ -1,0 +1,29 @@
+---
+title: "Documentación técnica"
+subtitle: "Proyectos de Ingeniería Eléctrica y Electrónica - 4º GITT"
+author: "Alejandro Bermúdez de León"
+subject: "Herramientas para documentación moderna"
+keywords: [Docs-as-Code, Git, GitHub, Markdown, Mermaid, LaTeX, YAML, JSON]
+---
+
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+{{< include capitulos/introduccion.md >}}
+
+{{< include capitulos/markdown.qmd >}}
+
+{{< include capitulos/nodo_markdown.qmd >}}
+
+{{< include capitulos/mermaid.qmd >}}
+
+{{< include capitulos/ecuaciones.qmd >}}
+
+{{< include capitulos/nodo_ecuaciones.qmd >}}
+
+{{< include capitulos/json.qmd >}}
+
+{{< include capitulos/yaml.md >}}
+
+{{< include capitulos/referencias.md >}}

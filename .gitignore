@@ -1,0 +1,12 @@
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Ejercicio JSON 1: archivo temporal de depuración
+codigos/prueba_rf.json
+
+# Salidas generadas por Quarto
+/practica3.html
+/practica3_files/
+*.log
+*.tex
