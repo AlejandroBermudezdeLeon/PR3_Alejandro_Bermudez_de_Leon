@@ -1,12 +1,13 @@
-
-/.quarto/
+# Caché de Quarto
+.quarto/
 **/*.quarto_ipynb
 
 # Ejercicio JSON 1: archivo temporal de depuración
-codigos/prueba_rf.json
+Ejercicio_JSON/prueba_rf.json
 
-# Salidas generadas por Quarto
-/practica3.html
-/practica3_files/
+# Salidas generadas al compilar el ejercicio YAML
+Ejercicio_YAML/*.pdf
+Ejercicio_YAML/*.html
+Ejercicio_YAML/*_files/
 *.log
 *.tex

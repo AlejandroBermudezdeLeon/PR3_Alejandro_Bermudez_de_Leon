@@ -1,10 +1,9 @@
 project:
   render:
-    - practica3.qmd
+    - documento.qmd # MODIFICADO (antes: practica3.qmd)
 
-bibliography: bibliografia/referencias.bib
-csl: bibliografia/ieee.csl
-link-citations: true
+# MODIFICADO: se eliminan bibliography, csl y link-citations porque este
+# documento de prueba no tiene referencias bibliográficas
 
 lang: es
 papersize: a4
@@ -12,20 +11,21 @@ geometry:
   - top=2.5cm
   - bottom=2.5cm
   - left=2.5cm
-  - right=2cm
+  - right=2.5cm # MODIFICADO (antes: 2cm)
 toc: true # Table Of Contents
+toc-depth: 2 # AÑADIDO: el índice solo muestra secciones y subsecciones
 number-sections: true
 format:
   pdf:
     documentclass: scrartcl
-    fontsize: 12pt
+    fontsize: 11pt # MODIFICADO (antes: 12pt)
     mainfont: "Times New Roman" # Para el cuerpo del texto, scratcl lo aplica automáticamente
     sansfont: "Arial" # Para los títulos y secciones, scratcl lo aplica automáticamente
     monofont: "DejaVu Sans Mono" # Para bloques de código y comandos inline
     monofontoptions: "Scale=MatchLowercase" # Para justar automáticamente el tamaño visual de la fuente monoespaciada
-    linestretch: 1.15
-    linkcolor: NavyBlue
-    urlcolor: NavyBlue
+    linestretch: 1.3 # MODIFICADO (antes: 1.15)
+    linkcolor: Maroon # MODIFICADO (antes: NavyBlue)
+    urlcolor: Maroon # MODIFICADO (antes: NavyBlue)
     include-in-header:
       text: |
         \makeatletter
@@ -54,6 +54,7 @@ format:
           {\color{NavyBlue}\rule{\linewidth}{0.8pt}}\\[0.35cm]
           \noindent\textbf{Autor:} \@author \\[0.15cm]
           {\small\color{black!65} Proyectos de Ingeniería Eléctrica y Electrónica (4º GITT) \hfill Curso 2026--2027}
+          \normalfont % AÑADIDO: el cuerpo vuelve a la fuente principal (antes seguía en Arial)
         }
         \makeatother
         \let\oldtableofcontents\tableofcontents

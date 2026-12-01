@@ -44,7 +44,7 @@ Para verificar el funcionamiento inicial en laboratorio, sigue este orden:
 
 Para consultar el mapa completo de pines y registros, revisa la [documentación oficial de Espressif](https://docs.espressif.com/).
 
-![Diagrama de bloques del nodo IoT — Arquitectura del sistema](/home/ale/Projects/ProyectoGit/PR3_Alejandro_Bermudez_de_Leon/imagenes/nodo_iot.jpg "nodo_IoT")
+![Diagrama de bloques del nodo IoT — Arquitectura del sistema](nodo_iot.jpg "nodo_IoT")
 
 
 

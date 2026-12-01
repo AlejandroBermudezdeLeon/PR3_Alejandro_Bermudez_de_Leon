@@ -1,0 +1,37 @@
+{
+  "nodo_id": "NODO-TELEMETRIA-01",
+  "ubicacion": "Laboratorio de Electrónica",
+  "activo": true,
+  "bateria_v": 3.72,
+  "alimentacion": {
+    "tension_regulada_nominal_v": 3.3,
+    "tension_maxima_absoluta_v": 3.6
+  },
+  "puerto_serie": {
+    "interfaz": "USB-UART",
+    "baudios": 115200
+  },
+  "medidas": {
+    "temperatura_c": 23.4,
+    "humedad_rel": 58.1,
+    "historial_5min": [23.1, 23.2, 23.4]
+  },
+  "perfil_consumo": [
+    {
+      "estado": "deep_sleep",
+      "corriente_ma": 0.015,
+      "duracion_s": 3590
+    },
+    {
+      "estado": "lectura_sensores",
+      "corriente_ma": 12,
+      "duracion_s": 2
+    },
+    {
+      "estado": "transmision_rf",
+      "corriente_ma": 120,
+      "duracion_s": 8
+    }
+  ],
+  "fallo_sensor": null
+}

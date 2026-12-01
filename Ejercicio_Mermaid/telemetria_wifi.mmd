@@ -1,0 +1,9 @@
+flowchart LR
+    ST("Sensor temperatura") --> MCU("Microcontrolador")
+    SH("Sensor humedad") --> MCU
+    SP("Sensor presión") --> MCU
+    MCU --> WIFI("WiFi")
+    WIFI --> SRV("Servidor")
+
+    classDef bloque fill:#e3f2fd,stroke:#bbdefb,color:#0d47a1,font-weight:bold
+    class ST,SH,SP,MCU,WIFI,SRV bloque
