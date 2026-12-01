@@ -2,29 +2,23 @@
 title: "Prueba de configuración YAML"
 subtitle: "Ejercicio YAML - Práctica 3"
 author: "Alejandro Bermúdez de León"
+keywords: [Docs-as-Code, Git, GitHub, Markdown,Mermaid, LaTeX, YAML, JSON]
 ---
 
 \thispagestyle{empty}
 \newpage
 \setcounter{page}{1}
 
-# Objetivo
+{{< include capitulos/introduccion.md >}}
 
-Documento de prueba para comprobar que las modificaciones de `_quarto.yml` se aplican al compilar. Cada cambio se puede ver en el PDF generado:
+{{< include capitulos/markdown.qmd >}}
 
-- **Tamaño de letra** de 11 pt e **interlineado** de 1,3 en este mismo párrafo.
-- **Color de los enlaces** en granate: [Documentación de Quarto](https://quarto.org/docs/reference/formats/pdf.html).
-- **Margen derecho** de 2,5 cm, igual que el izquierdo.
-- **Fuente del cuerpo** en Times New Roman, mientras que los títulos siguen en Arial.
+{{< include capitulos/mermaid.qmd >}}
 
-# Profundidad del índice
+{{< include capitulos/ecuaciones.qmd >}}
 
-Con `toc-depth: 2`, el índice incluye esta sección y sus subsecciones, pero no el tercer nivel.
+{{< include capitulos/json.qmd >}}
 
-## Subsección de nivel 2
+{{< include capitulos/yaml.md >}}
 
-Este título aparece en el índice.
-
-### Subsección de nivel 3
-
-Este título no aparece en el índice.
+{{< include capitulos/referencias.md >}}

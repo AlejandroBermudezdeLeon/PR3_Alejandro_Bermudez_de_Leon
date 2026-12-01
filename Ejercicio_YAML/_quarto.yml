@@ -2,8 +2,9 @@ project:
   render:
     - documento.qmd # MODIFICADO (antes: practica3.qmd)
 
-# MODIFICADO: se eliminan bibliography, csl y link-citations porque este
-# documento de prueba no tiene referencias bibliográficas
+bibliography: bibliografia/referencias.bib
+csl: bibliografia/ieee.csl
+link-citations: true
 
 lang: es
 papersize: a4

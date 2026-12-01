@@ -1,0 +1,108 @@
+# Ecuaciones en LaTeX
+
+Escribir ecuaciones mediante capturas de pantalla o utilizando editores WYSIWYG puede dificultar la interpretación de las expresiones matemáticas, generar inconsistencias visuales y producir resultados poco profesionales que distraen al lector.
+
+LaTeX se ha consolidado como uno de los estándares de referencia en ingeniería y ciencias para la composición de expresiones matemáticas [@voss2014mathmode]. LaTeX permite obtener ecuaciones con una presentación precisa y consistente, ajustando automáticamente el espaciado, la proporción de los símbolos, los subíndices, los superíndices y las fracciones, incluso en expresiones matemáticas complejas.
+
+Además de proporcionar un acabado editorial profesional, el trabajar con LaTeX facilita la edición, numeración y referencia cruzada de ecuaciones en documentos extensos. Aprender a utilizar esta herramienta durante la formación no solo mejora la calidad y claridad de los informes académicos, sino que también familiariza al estudiante con una tecnología ampliamente utilizada en la investigación científica y el ámbito profesional.
+
+## Sintaxis básica
+
+Para incorporar expresiones matemáticas en un documento técnico basado en Markdown, el código LaTeX se delimita mediante el símbolo del dólar ($). El motor de renderizado interpreta todo lo que queda dentro de estos delimitadores como lenguaje matemático.
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+Esta es la solución de la incógnita `$x$` de la ecuación `$ax^2+bx+c=0$`: `$x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}$`.
+:::
+
+Resultado obtenido:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+Esta es la solución de la incógnita $x$ de la ecuación $ax^2+bx+c=0$: $x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}$
+:::
+
+
+Si se quiere centrar la fórmula en una línea posterior hay que delimitar la expresión ente dos signos de dólar ($$).
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La ecuación de una recta es: `$$y=ax+b$$`
+:::
+
+Resultado obtenido:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La ecuación de una recta es: $$y=ax+b$$
+:::
+
+En los documentos técnicos es indispensable realizar la numeración de las expresiones matemáticas para citarlas en el texto. Para un documento con pocas ecuaciones se podría hacer de forma manual:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La ecuación de la ley de Ohm es (1):
+
+`$$`
+`V=I \cdot R \tag{1}`
+`$$`
+:::
+
+Resultado obtenido:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La ecuación de la ley de Ohm es (1):
+$$
+V=I \cdot R \tag{1}
+$$
+:::
+
+El problema de numerar manualmente las expresiones es que hay que hacer las citas en el texto también de forma manual. Además, si incorporamos una fórmula en medio de dos que habían o si se elimina una o más fórmulas, habría que numerar manualmente todas las que quedan por delante de los cambios. Para solventar este problema se recurre a la numeración automática, con la que se renumeran las expresiones en caso de cambios de estas en el documento.
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La tensión $v(t)$ en un condensador viene dada por la expresión (@eq-TensCond).
+
+`$$`
+`v(t)=v(t_1)+\frac{1}{C}\int_{t_1}^{t}i(\tau)\cdot d\tau`
+`$${#eq-TensCond}`
+:::
+
+Resultado obtenido:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+La tensión $v(t)$ en un condensador viene dada por la expresión (@eq-TensCond).
+$$
+v(t)=v(t_1)+\frac{1}{C}\int_{t_1}^{t}i(\tau)\cdot d\tau
+$${#eq-TensCond}
+:::
+
+Para citar la referencia de la ecuación hay que poner `(@eq-TensCond)`, obteniendo (@eq-TensCond).
+
+Si introducimos otra ecuación en el texto la numerará de forma automática (@eq-NewtonRot):
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+En `(@eq-NewtonRot)` se muestra la ley de Newton para sistemas rotacionales.
+`$$`
+`J \cdot \alpha = \sum T`
+`$${#eq-NewtonRot}`
+:::
+
+Resultado obtenido:
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+En (@eq-NewtonRot) se muestra la ley de Newton para sistemas rotacionales.
+$$
+J \cdot \alpha = \sum T
+$${#eq-NewtonRot}
+:::
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+
+Ejercicio. Introducir en Visual Studio Code el textoy las ecuaciones del fichero Nodo_Sensor_IoT.pdf, realizando el marcado en Markdown.
+:::

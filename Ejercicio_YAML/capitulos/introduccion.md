@@ -1,0 +1,7 @@
+# Introducción
+
+En los proyectos actuales de ingeniería eléctrica y electrónica, la documentación técnica resulta tan crítica como el propio diseño hardware o software. Sin embargo, el empleo de procesadores de texto tradicionales tipo WYSIWYG (*What You See Is What You Get*), como Microsoft Word, dificulta la colaboración, el control de cambios y la trazabilidad cuando varios ingenieros trabajan de forma simultánea.
+
+Esta práctica introduce la metodología ***Docs as Code*** [@berger2024structured], [@vankampen2024encore], trasladando las herramientas y buenas prácticas del desarrollo de software al ámbito documental. A partir de un repositorio de referencia alojado en GitHub, se analizará cómo se organiza una memoria técnica mediante una estructura de directorios modular, versionable y preparada para su compilación.
+
+Tomando esta arquitectura como modelo, se deberá desarrollar una serie de ejercicios prácticos trabajando en **archivos independientes** para dominar los cinco estándares clave del ecosistema: redacción estructurada en **Markdown**, diagramas técnicos en **Mermaid**, formulación matemática en **LaTeX**, serialización de datos en **JSON** y ficheros de configuración en **YAML**.

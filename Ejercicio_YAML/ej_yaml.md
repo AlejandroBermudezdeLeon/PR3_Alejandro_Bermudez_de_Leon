@@ -5,7 +5,7 @@
 1. Abrir en Visual Studio Code el archivo de configuración del proyecto (`_quarto.yml`) e identificar los diferentes campos.
 2. Modificar algunos aspectos de la configuración del formato del documento y comprobar que se han producido los cambios al compilar.
 
-Esta carpeta es un proyecto Quarto mínimo: [_quarto.yml](_quarto.yml) (la configuración modificada) y [documento.qmd](documento.qmd) (un documento de prueba para ver los cambios). Para compilarlo:
+Esta carpeta es un proyecto Quarto independiente. [_quarto.yml](_quarto.yml) tiene la configuración modificada y [documento.qmd](documento.qmd) incluye los capítulos de la práctica (`capitulos/`), con sus recursos en `bibliografia/`, `imagenes/` y `codigos/`. Para compilarlo:
 
 ```bash
 cd Ejercicio_YAML
@@ -66,10 +66,9 @@ Todas están marcadas en [_quarto.yml](_quarto.yml) con un comentario `# MODIFIC
 
 | Campo | Antes | Después | Resultado comprobado al compilar |
 |:------|:------|:--------|:---------------------------------|
-| `project.render` | `practica3.qmd` | `documento.qmd` | Se compila el documento de prueba |
-| `bibliography`, `csl`, `link-citations` | Definidos | Eliminados | El documento de prueba no tiene referencias |
+| `project.render` | `practica3.qmd` | `documento.qmd` | Se compila `documento.qmd`, que incluye los capítulos |
 | `geometry` → `right` | `2cm` | `2.5cm` | Márgenes izquierdo y derecho iguales |
-| `toc-depth` | No existía | `2` | El índice muestra "2.1 Subsección de nivel 2" pero no la de nivel 3 |
+| `toc-depth` | No existía | `2` | El índice solo llega al segundo nivel: aparece "2.1 Sintaxis básica" pero no los apartados 2.1.1 a 2.1.15 |
 | `fontsize` | `12pt` | `11pt` | Letra del cuerpo más pequeña |
 | `linestretch` | `1.15` | `1.3` | Más separación entre líneas |
 | `linkcolor`, `urlcolor` | `NavyBlue` | `Maroon` | Enlaces en granate |

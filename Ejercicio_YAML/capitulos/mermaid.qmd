@@ -1,0 +1,40 @@
+# Mermaid
+
+Mermaid (<https://mermaid.js.org>) es una herramienta que permite, utilizando una sintaxis sencilla e intuitiva, crear diagramas técnicos mediante instrucciones escritas en texto. A diferencia de las herramientas tradicionales de dibujo, no es necesario construir manualmente cada elemento gráfico ni establecer sus conexiones mediante un editor visual ([Documentación oficial](https://mermaid.js.org/intro/)). Mediante Mermaid es posible representar diagramas de flujo, diagramas de secuencia, máquinas de estados, arquitecturas de sistemas, diagramas de clases y planificaciones de proyectos, entre otros. Una de sus principales ventajas es su integración con Markdown y plataformas como GitHub, lo que permite incorporar diagramas directamente en la documentación técnica de un proyecto. Además, al estar definidos mediante texto, pueden almacenarse en un repositorio Git, controlar sus versiones y registrar las modificaciones realizadas por los diferentes integrantes del equipo. En [@sveidqvist2021official] se ofrece una descripción detallada de los recursos de Mermaid.
+
+En la @fig-flujo1 se muestra un ejemplo de implementación de un diagrama de flujo con Mermaid correspondiente al siguiente código:
+
+````markdown
+```{mermaid}
+%%| label: fig-flujo
+%%| fig-cap: "Diagrama de flujo del proceso"
+flowchart LR
+    A(["Start"])
+    A --> B{"Decisión"}
+    B --> C["Opción A"]
+    B --> D["Opción B"]
+```
+````
+
+```{mermaid}
+%%| label: fig-flujo1
+%%| fig-cap: "Diagrama de flujo del proceso"
+flowchart LR
+    A(["Start"])
+    A --> B{"Decisión"}
+    B --> C["Opción A"]
+    B --> D["Opción B"]
+```
+
+En <https://mermaid.live/> se dispone de un editor online para ir viendo como queda el diagrama en función del código.
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+
+Ejercicio. Escriba el código necesario para generar los diagramas de la @fig-flujo2 y @fig-flujo3 con Mermaid.
+:::
+
+![Esquema general de telemetría vía WiFi](/imagenes/fig-flujo2.png){#fig-flujo2 fig-align="center" width="94%"}
+
+![Proceso de desarrollo de hardware](/imagenes/fig-flujo3.jpg){#fig-flujo3 fig-align="center" width="45%"}
+

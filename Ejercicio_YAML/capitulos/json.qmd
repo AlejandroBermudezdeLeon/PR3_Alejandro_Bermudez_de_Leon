@@ -1,0 +1,91 @@
+# Sintaxis básica de JSON
+
+JSON (*JavaScript Object Notation*) es un formato ligero de intercambio de datos basado en texto plano. Aunque su origen está ligado a JavaScript, es completamente independiente del lenguaje de programación y constituye el estándar habitual en sistemas embebidos, telemetría IoT, servicios web (API REST) y almacenamiento estructurado de medidas. A diferencia de YAML, pensado para archivos de configuración editados por personas, JSON impone una sintaxis estricta y uniforme para que cualquier microcontrolador o programa pueda analizar los datos de forma rápida y sin ambigüedades.
+
+## Reglas fundamentales de escritura
+
+Todo documento *.json* válido (según el estándar RFC 8259) debe cumplir cuatro normas sintácticas estrictas:
+
+* Pares clave-valor. Los datos se organizan mediante parejas ***"clave": valor*** separadas por comas.
+
+* Comillas dobles obligatorias. Tanto el nombre de cada clave como cualquier cadena de texto deben encerrarse siempre entre comillas dobles (").
+
+* Delimitadores estructurales. Los objetos (colecciones de pares clave-valor) se encierran entre llaves ({ }), mientras que los arreglos o listas ordenadas se delimitan con corchetes ([ ]).
+
+* Sin comentarios ni comas finales. El estándar JSON no admite comentarios (// o #) ni comas sobrantes después del último elemento de un objeto o de una lista.
+
+## Tipos de datos admitidos
+
+JSON soporta únicamente cuatro tipos de datos primitivos (Cadena de texto, Número, Booleano y Nulo) y dos estructurados (Objeto y Arreglo), resumidos en la @tbl-json-tipos:
+
+{{< pagebreak >}}
+
+| Tipo de dato | Sintaxis JSON | Descripción |
+| :--- | :--- | :--- |
+| **Cadena de texto** | `"nodo": "ESP32-01"` | Secuencia de caracteres Unicode siempre entre comillas dobles. |
+| **Número** | `"muestras": 512` \newline `"tension": 3.3` | Enteros o decimales en base 10 (punto decimal; sin unidades ni `NaN`). |
+| **Booleano** | `"activo": true` \newline `"alarma": false` | Valores lógicos escritos exclusivamente en minúsculas (`true` o `false`). |
+| **Nulo** | `"error": null` | Representa la ausencia intencionada de valor o dato no disponible. |
+| **Objeto** | `{"x": 10, "y": 20}` | Conjunto no ordenado de pares clave-valor anidados entre llaves. |
+| **Arreglo** | `[21.4, 21.8, 22.1]` | Secuencia ordenada de valores (de igual o distinto tipo) entre corchetes. |
+
+: Tipos de datos admitidos en JSON {#tbl-json-tipos}
+
+## Ejemplo aplicado a telemetría electrónica
+
+En un sistema de monitorización ambiental, basado en un nodo sensor autónomo que transmite sus lecturas vía Wi-Fi a un servidor, la trama de datos en formato JSON se presenta en el archivo [telemetria.json](./codigos/telemetria.json):
+
+```{.json filename="codigos/telemetria.json"}
+{
+  "nodo_id": "NODO-TELEMETRIA-01",
+  "ubicacion": "Laboratorio de Electrónica",
+  "activo": true,
+  "bateria_v": 3.72,
+  "medidas": {
+    "temperatura_c": 23.4,
+    "humedad_rel": 58.1,
+    "historial_5min": [23.1, 23.2, 23.4]
+  },
+  "fallo_sensor": null
+}
+```
+
+## Aplicaciones en proyectos de ingeniería
+
+En la práctica, un bloque JSON como el anterior no es un simple texto estático, sino el vehículo estándar para conectar las distintas capas de un sistema electrónico o de telecomunicaciones:
+
+* Transmisión de telemetría (IoT y redes de sensores). Un microcontrolador (como un ESP32) empaqueta las lecturas de sus sensores en una cadena JSON y las transmite mediante protocolos como MQTT o HTTP. En este último caso, puede utilizar una API REST para intercambiar información con un servidor.
+
+* Visualización y supervisión en tiempo real. Una aplicación web, móvil o un panel de control (como Node-RED o Grafana) recibe ese JSON, interpreta sus campos y actualiza gráficas con el historial de medidas, muestra el nivel de batería o dispara una alarma si "fallo_sensor" deja de ser null.
+
+* Registro (data logging) y análisis posterior. Las tramas recibidas pueden guardarse en una tarjeta SD o en una base de datos para analizarlas después. Herramientas como Python (con la librería json o pandas) y MATLAB (mediante la función jsondecode()) convierten este formato directamente en variables y tablas listas para el cálculo matemático o la representación gráfica.
+
+* Configuración de dispositivos sin recompilar. En el sentido inverso, almacenar un fichero config.json en la memoria no volátil del equipo permite modificar parámetros de funcionamiento (tiempos de muestreo, direcciones IP o umbrales de disparo) sin necesidad de tocar ni recompilar el firmware.
+
+* Contrato técnico en la documentación del proyecto. Incluir la estructura JSON en la memoria técnica define de forma inequívoca la interfaz de datos (Interface Control Document) entre quien desarrolla el hardware del nodo y quien programa el servidor o la interfaz de usuario.
+
+::: {.callout-note appearance="minimal"}
+\color{blue}
+
+Ejercicios.
+
+1. **Depuración de sintaxis JSON en Visual Studio Code**. Crear un archivo temporal llamado *prueba_rf.json* en VS Code, pegando exactamente el siguiente bloque de código y corregiendo los errores de sintaxis que detecta el validador del editor hasta que desaparezcan todas las marcas de error (añadir en el .gitignore este archivo para no tenerlo en cuenta en Git):
+
+   ```json
+   {
+     // Parámetros de configuración del enlace radioeléctrico
+     frecuencia_mhz: 868.1,
+     "protocolo": 'LoRaWAN',
+     "ganancia_antena_dbi": 2,15,
+     "sf_permitidos": [7, 9, 12,]
+   }
+```
+
+   Incluir en el documento Markdown el bloque de código corregido.
+
+2. **Ampliación y modelado del JSON NODO-TELEMETRIA-01**. Crear un archivo `codigos/telemetria2.json`, en Visual Studio Code, tomando como base el JSON mostrado en este capítulo (`NODO-TELEMETRIA-01`) y ampliarlo añadiendo los parámetros de la especificación técnica del nodo: tensión regulada nominal (`3,3 V`), límite máximo absoluto de alimentación (`3,6 V`), velocidad del puerto serie USB-UART (`115200 baudios`) y un array de objetos (`perfil_consumo`) con los tres estados de operación (*deep sleep*, lectura de sensores y transmisión RF), definiendo en cada uno su corriente en mA (`0,015`, `12` y `120`) y su duración en segundos (`3590`, `2` y `8`).
+
+3. **Documentación del modelo JSON en Markdown**. Incluir en el documento principal el bloque de código con resaltado de sintaxis (```` ```json ````) correspondiente al archivo `codigos/telemetria2.json` ampliado.
+:::
+
+
