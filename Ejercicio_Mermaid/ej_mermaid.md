@@ -1,15 +1,3 @@
-# Ejercicio Mermaid
-
-**Enunciado.** Escriba el código necesario para generar con Mermaid los diagramas de la Figura 3 (*Esquema general de telemetría vía WiFi*) y la Figura 4 (*Proceso de desarrollo de hardware*).
-
-El código de cada diagrama está también en un fichero independiente (`.mmd`), para poder abrirlo en <https://mermaid.live/> o versionarlo por separado.
-
-## Figura 3: Esquema general de telemetría vía WiFi
-
-Diagrama original:
-
-![Esquema general de telemetría vía WiFi](fig-flujo2.png)
-
 Código Mermaid ([telemetria_wifi.mmd](telemetria_wifi.mmd)):
 
 ```mermaid
@@ -23,12 +11,6 @@ flowchart LR
     classDef bloque fill:#e3f2fd,stroke:#bbdefb,color:#0d47a1,font-weight:bold
     class ST,SH,SP,MCU,WIFI,SRV bloque
 ```
-
-## Figura 4: Proceso de desarrollo de hardware
-
-Diagrama original:
-
-![Proceso de desarrollo de hardware](fig-flujo3.jpg)
 
 Código Mermaid ([desarrollo_hw.mmd](desarrollo_hw.mmd)):
 
